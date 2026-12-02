@@ -3,16 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AP Seminar</title>
-<link rel="icon" type="image/png" href="https://imglink.cc/cdn/RJDnQSHc5m.png"> <!-- Favicon -->
+<title>Website Builder — Learn to Build Your First Website</title>
+<link rel="icon" type="image/png" href="https://imglink.cc/cdn/RJDnQSHc5m.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
-
 <style>
 :root{
-  --bg:#eef3fa;--grid:#d6e0ef;--ink:#14213d;--mute:#4b5b78;--card:#ffffff;--line:#c9d5e8;
+  --bg:#eef3fa;--grid:#d6e0ef;--ink:#14213d;--mute:#4b5b78;--card:#fff;--line:#c9d5e8;
   --blue:#2f5bff;--sun:#7C9BFF;--mint:#16a085;--code:#101a30;--codefg:#dbe6ff;
   --f:"Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --m:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -22,202 +21,274 @@
   --blue:#7c9bff;--sun:#2F5BFF;--mint:#3dd6b5;--code:#09101f;--codefg:#dbe6ff;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;font-family:var(--f);font-size:18px;line-height:1.6;color:var(--ink);background:var(--bg);
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:32px 32px;transition:background-color .3s,color .3s}
+html{scroll-behavior:smooth;scroll-padding-top:75px}
+body{margin:0;font-family:var(--f);font-size:17px;line-height:1.65;color:var(--ink);background:var(--bg);
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+ background-size:32px 32px;transition:background-color .3s,color .3s}
 a{color:var(--blue)}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px;border-radius:4px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:5px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
-#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--blue),var(--sun));z-index:30}
-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav{display:flex;align-items:center;gap:18px;height:58px}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--blue),var(--sun));z-index:50}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:18px;min-height:60px}
 nav b{font-weight:800;font-size:19px;margin-right:auto;letter-spacing:-.02em}
-nav a{color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
 nav a:hover{color:var(--blue)}
 button{font:inherit;cursor:pointer}
 .icon{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;width:40px;height:40px}
-.hero{padding:64px 0 40px;display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center}
-h1{font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.04em;font-weight:800;margin:0 0 18px}
+.hero{padding:66px 0 44px;display:grid;grid-template-columns:1fr 1.1fr;gap:38px;align-items:center}
+.eyebrow{font:500 13px var(--m);text-transform:uppercase;letter-spacing:.08em;color:var(--blue);margin:0 0 12px}
+h1{font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.045em;font-weight:800;margin:0 0 18px}
 h1 span{background:linear-gradient(transparent 62%,var(--sun) 62%)}
-.lead{color:var(--mute);max-width:44ch;margin:0 0 26px}
-.btn{display:inline-block;padding:12px 22px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;border:0;transition:transform .15s}
+.lead{color:var(--mute);max-width:54ch;margin:0 0 24px}
+.btn{display:inline-block;padding:11px 20px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;text-decoration:none;border:0;transition:transform .18s,box-shadow .18s}
 :root[data-theme="dark"] .btn{color:#0d1526}
-.btn:hover{transform:translateY(-2px)}
-.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-left:8px } 
-  :root[data-theme="dark"] .btn.alt{color:#fff}
-.browser{background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--ink);overflow:hidden}
-  .chrome{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:2px solid var(--ink);background:var(--bg)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 7px 0 color-mix(in srgb,var(--ink) 20%,transparent)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-left:8px}
+.browser{background:var(--card);border:2px solid var(--ink);border-radius:14px;box-shadow:8px 8px 0 var(--ink);overflow:hidden;transition:transform .25s}
+.browser:hover{transform:translateY(-4px)}
+.chrome{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:2px solid var(--ink);background:var(--bg)}
 .chrome i{width:11px;height:11px;border-radius:50%;background:var(--ink);opacity:.25}
 .url{flex:1;font:13px var(--m);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 textarea{display:block;width:100%;height:150px;border:0;resize:vertical;background:var(--code);color:var(--codefg);font:13px/1.5 var(--m);padding:12px}
 iframe{display:block;width:100%;height:170px;border:0;background:#fff}
 .presets{display:flex;gap:8px;padding:8px 12px;border-top:2px solid var(--ink);flex-wrap:wrap;align-items:center;font-size:14px}
-.presets button{border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;padding:3px 10px}
-.presets button:hover{background:var(--sun);color:#14213d}
-section{padding:70px 0}
-h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;line-height:1.1;margin:0 0 30px;font-weight:800}
+.presets button,.small-btn{border:1px solid var(--ink);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 11px}
+.presets button:hover,.small-btn:hover{background:var(--sun);color:#14213d}
+section{padding:68px 0}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.03em;line-height:1.1;margin:0 0 25px;font-weight:800}
+h3{line-height:1.2}
+.intro{padding:26px 28px;background:var(--card);border:2px solid var(--ink);border-radius:14px;margin:10px 0 0}
+.intro p{margin:0;color:var(--mute)}
 .why{border-top:2px solid var(--ink)}
-.why .row{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;padding:26px 0;border-bottom:1px solid var(--line)}
-.why h3{margin:0;font-size:26px;letter-spacing:-.02em;line-height:1.15}
+.why .row{display:grid;grid-template-columns:1fr 1.2fr;gap:30px;padding:24px 0;border-bottom:1px solid var(--line)}
+.why h3{margin:0;font-size:25px;letter-spacing:-.02em}
 .why p{margin:0;color:var(--mute);max-width:56ch}
-.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-.stat{flex:1 1 180px;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:16px 18px}
-.stat b{display:block;font-size:40px;line-height:1;letter-spacing:-.03em;color:var(--blue)}
-.stat span{color:var(--mute);font-size:15px}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.stat{flex:1 1 180px;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:16px 18px;transition:transform .2s}
+.stat:hover{transform:translateY(-5px)}
+.stat b{display:block;font-size:38px;line-height:1.1;letter-spacing:-.03em;color:var(--blue)}
+.stat span{color:var(--mute);font-size:14px}
+.image-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.image-card{position:relative;overflow:hidden;border:2px solid var(--ink);border-radius:14px;background:var(--card);min-height:210px}
+.image-card img{width:100%;height:230px;object-fit:cover;display:block;transition:transform .45s}
+.image-card:hover img{transform:scale(1.045)}
+.image-card p{margin:0;padding:12px 15px;color:var(--mute);font-size:14px}
 .steps{display:grid;grid-template-columns:280px 1fr;gap:26px;align-items:start}
 .tabs{display:flex;flex-direction:column;gap:8px}
 .tab{text-align:left;padding:12px 14px;background:var(--card);border:2px solid var(--line);border-radius:12px;color:var(--ink);font-weight:600;display:flex;gap:10px;align-items:center;transition:all .15s}
 .tab em{font:500 13px var(--m);width:26px;height:26px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-style:normal;flex:none}
-.tab[aria-selected="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg);transform:translateX(6px)}
-.panel{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:26px;box-shadow:8px 8px 0 var(--ink);min-height:330px}
-.panel[hidden]{display:none}
-.panel h3{margin:0 0 8px;font-size:26px;letter-spacing:-.02em}
+.tab[aria-selected="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg);transform:translateX(5px)}
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:25px;box-shadow:8px 8px 0 var(--ink);min-height:330px;animation:enter .25s ease}
+.panel h3{margin:0 0 8px;font-size:25px}
 .panel p{margin:0 0 14px;color:var(--mute)}
 .panel ol{padding-left:20px;margin:0 0 14px}
 .who{display:flex;gap:10px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
-.who input{font:16px var(--m);padding:8px 12px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);width:220px}
-.codebox{position:relative;background:var(--code);color:var(--codefg);border-radius:10px;padding:14px 70px 14px 14px;font:13px/1.55 var(--m);overflow-x:auto;white-space:pre}
-.copy{position:absolute;top:8px;right:8px;background:var(--sun);color:#14213d;border:0;border-radius:8px;padding:3px 10px;font:600 12px var(--f)}
+.who input,.feedback input,.feedback select{font:16px var(--m);padding:9px 12px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);max-width:100%}
+.who input{width:220px}
+.codebox{position:relative;background:var(--code);color:var(--codefg);border-radius:10px;padding:14px 70px 14px 14px;font:13px/1.55 var(--m);overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.copy{position:absolute;top:8px;right:8px;background:var(--sun);color:#14213d;border:0;border-radius:8px;padding:4px 10px;font:600 12px var(--f)}
 .nav2{display:flex;justify-content:space-between;margin-top:18px}
-.nav2 button{background:none;border:0;color:var(--blue);font-weight:600;padding:4px}
+.nav2 button{background:none;border:0;color:var(--blue);font-weight:700;padding:5px}
 .nav2 button:disabled{opacity:.3;cursor:default}
-.check{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:22px}
+.tip{padding:13px 15px;border-left:4px solid var(--mint);background:color-mix(in srgb,var(--mint) 9%,var(--card));border-radius:0 9px 9px 0;margin:15px 0;color:var(--ink);font-size:15px}
+.glossary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.term{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px}
+.term b{display:block;color:var(--blue);font-family:var(--m);font-size:15px}
+.term span{display:block;color:var(--mute);font-size:14px;margin-top:5px}
+.check,.challenge,.feedback{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:22px;box-shadow:6px 6px 0 var(--ink)}
 .meter{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 18px}
 .meter div{height:100%;width:0;background:var(--mint);transition:width .4s}
 .check label{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;align-items:center}
 .check input{width:20px;height:20px;accent-color:var(--blue);flex:none}
 .check input:checked+span{text-decoration:line-through;color:var(--mute)}
 #done{font-weight:800;color:var(--mint);min-height:1.6em;margin:12px 0 0}
+.challenge pre{background:var(--code);color:var(--codefg);padding:14px;border-radius:10px;overflow:auto;font:13px/1.6 var(--m)}
+.challenge button{margin:5px 6px 5px 0}
+#challengeResult{font-weight:700;min-height:1.5em;color:var(--mint)}
+.feedback-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.feedback label{display:block;font-weight:600;font-size:14px;margin:0 0 5px}
+.feedback input,.feedback select{width:100%;font-family:var(--f)}
+.feedback textarea{height:100px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);font:15px var(--f);margin:5px 0 14px}
+.feedback-actions{display:flex;gap:10px;flex-wrap:wrap}
+#feedbackStatus{color:var(--mint);font-weight:700;min-height:1.5em}
 details{border-top:1px solid var(--line);padding:14px 0}
 details:last-of-type{border-bottom:1px solid var(--line)}
-summary{font-weight:600;cursor:pointer;font-size:19px}
+summary{font-weight:600;cursor:pointer;font-size:18px}
 details p{color:var(--mute);margin:10px 0 0;max-width:62ch}
 footer{padding:40px 0 60px;color:var(--mute);font-size:15px;border-top:2px solid var(--ink)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.visible{opacity:1;transform:none}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:860px){
-  .hero,.steps,.why .row{grid-template-columns:1fr}
-  .tabs{flex-direction:row;overflow-x:auto}
-  .tab{white-space:nowrap}.tab[aria-selected="true"]{transform:none}
-  nav a{display:none}.btn.alt{margin:10px 0 0 }
+ .hero,.steps,.why .row{grid-template-columns:1fr}
+ .tabs{flex-direction:row;overflow-x:auto}
+ .tab{white-space:nowrap}.tab[aria-selected="true"]{transform:none}
+ nav a{display:none}.btn.alt{margin:10px 0 0}
+ .glossary{grid-template-columns:1fr 1fr}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:560px){.image-grid,.feedback-grid,.glossary{grid-template-columns:1fr}.hero{padding-top:42px}.intro{padding:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div id="bar"></div>
 <header><div class="wrap"><nav>
-  <b><span style="color: #4285F4 !important;">s</span><span style="color: #EA4335 !important;">i</span><span style="color: #FBBC05 !important;">t</span><span style="color: #4285F4 !important;">e</span><span style="color: #34A853 !important;">b</span><span style="color: #4285F4 !important;">u</span><span style="color: #EA4335 !important;">i</span><span style="color: #FBBC05 !important;">l</span><span style="color: #4285F4 !important;">d</span><span style="color: #34A853 !important;">e</span><span style="color: #EA4335 !important;">r</span></b>
-  <a href="#why">Why</a><a href="#how">How</a><a href="#check">Checklist</a><a href="#faq">FAQ</a>
-  <button class="icon" id="theme" aria-label="Switch light or dark theme">◐</button>
+ <b><span style="color:#4285F4">s</span><span style="color:#EA4335">i</span><span style="color:#FBBC05">t</span><span style="color:#4285F4">e</span><span style="color:#34A853">b</span><span style="color:#4285F4">u</span><span style="color:#EA4335">i</span><span style="color:#FBBC05">l</span><span style="color:#4285F4">d</span><span style="color:#34A853">e</span><span style="color:#EA4335">r</span></b>
+ <a href="#why">Why</a><a href="#how">Beginner guide</a><a href="#challenge">Challenge</a><a href="#feedback">Feedback</a>
+ <button class="icon" id="theme" aria-label="Switch light or dark theme">◐</button>
 </nav></div></header>
-
 <main class="wrap">
 <div class="hero">
-  <div>
-    <h1>Build a website <span>today.</span> Host it free.</h1>
-    <p class="lead">GitHub Pages turns a plain text file into a real website with its own link. Try it on the right: edit the code and watch the page change.</p>
-    <a class="btn" href="#how">Show me how</a><a class="btn alt" href="#why">Why bother?</a>
+ <div>
+  <p class="eyebrow">A beginner-friendly, hands-on guide</p>
+  <h1>Build a website <span>today.</span> Host it free.</h1>
+  <p class="lead">Never coded before? Start here. Learn what a website is made of, edit a real example, and follow five steps to publish your own site with GitHub Pages.</p>
+  <a class="btn" href="#how">Start learning</a><a class="btn alt" href="#why">Why websites?</a>
+  <p class="tip">You do not need to memorize code. The goal is to understand what each part does, then learn by changing it and seeing the result.</p>
+ </div>
+ <div class="browser">
+  <div class="chrome"><i></i><i></i><i></i><div class="url" id="url">https://yourname.github.io</div></div>
+  <textarea id="code" spellcheck="false" aria-label="Edit the HTML code"></textarea>
+  <iframe id="out" title="Live preview" sandbox="allow-scripts"></iframe>
+  <div class="presets">Try an example:
+   <button data-p="0">Personal intro</button><button data-p="1">Club page</button><button data-p="2">Dark portfolio</button>
   </div>
-  <div class="browser">
-    <div class="chrome"><i></i><i></i><i></i><div class="url" id="url">https://yourname.github.io</div></div>
-    <textarea id="code" spellcheck="false" aria-label="Edit the HTML code"></textarea>
-    <iframe id="out" title="Live preview" sandbox></iframe>
-    <div class="presets">Start from:
-      <button data-p="0">Intro</button><button data-p="1">Club page</button><button data-p="2">Dark mode</button>
-    </div>
-  </div>
+ </div>
 </div>
 
-<p class="lead">Making a website has long been an endeavor many people have wanted to do, but never gotten around to doing it. So on Genius Wednesday, I chose <br>
- to learn how to make a website. I believe that this is a very important thing to learn to do to be able to get your name out online, build a presence and become
-successful. So, I decided to make a website that will help others in making their own website, just like this one. It is not as complicated as it seems on the surface! </p>
+<div class="intro reveal">
+ <p><strong>What is this project?</strong> I created this website for Genius Wednesday to show that building a website is more approachable than it first appears. A personal website can help you share your interests, projects, artwork, writing, or a club with anyone who has the link. This page is both a guide and a small workshop: you can experiment with code, follow the instructions, and test what you learn.</p>
+</div>
 
-<section id="why">
-  <h2>Why make a website?</h2>
-  <div class="why">
-    <div class="row"><h3>You own it</h3><p>Social apps change their rules and layouts. A website is yours: you pick how it looks, what it says, and where it lives.</p></div>
-    <div class="row"><h3>It shows your work</h3><p>Colleges, teams, and employers can open one link and see your projects, art, or writing. That is stronger than a list on a form.</p></div>
-    <div class="row"><h3>You learn real skills</h3><p>HTML, CSS, and JavaScript run almost everything you use online. Every page you make teaches you how the web is built.</p></div>
-    <div class="row"><h3>It costs nothing</h3><p>GitHub Pages hosts public sites for free, with a secure https link and no ads added to your pages.</p></div>
-  </div>
-  <div class="stats">
-    <div class="stat"><b data-to="0" data-pre="$">$0</b><span>to host a site</span></div>
-    <div class="stat"><b data-to="3">3</b><span>languages: HTML, CSS, JS</span></div>
-    <div class="stat"><b data-to="5">5</b><span>steps to go live</span></div>
-    <div class="stat"><b data-to="10" data-suf=" min">10 min</b><span>to your first version</span></div>
-  </div>
+<section id="why" class="reveal">
+ <h2>Why make a website?</h2>
+ <div class="image-grid">
+  <div class="image-card"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85" alt="Laptop displaying a code editor on a desk"><p>A website is built from instructions that a browser reads and displays.</p></div>
+  <div class="image-card"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85" alt="Person working on a laptop at a desk"><p>You can use a website to present your work, ideas, interests, or community.</p></div>
+ </div>
+ <div class="why">
+  <div class="row"><h3>You own it</h3><p>Social apps can change their rules and layouts. A website gives you control over its design, content, and structure.</p></div>
+  <div class="row"><h3>It shows your work</h3><p>Colleges, teams, and employers can open one link and see your projects, art, or writing. It gives your work a home online.</p></div>
+  <div class="row"><h3>You learn useful skills</h3><p>HTML structures a page, CSS controls its appearance, and JavaScript adds behavior. Learning these basics helps you understand how much of the web works.</p></div>
+  <div class="row"><h3>You can start for free</h3><p>GitHub Pages can host a simple public website for free. You do not need to buy a domain name to get started.</p></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><b data-to="0" data-pre="$">$0</b><span>to host a basic public site on GitHub Pages</span></div>
+  <div class="stat"><b data-to="3">3</b><span>core tools: HTML, CSS, and JavaScript</span></div>
+  <div class="stat"><b data-to="5">5</b><span>steps in this beginner guide</span></div>
+ </div>
 </section>
 
-<section id="how">
-  <h2>How to put a site on GitHub Pages</h2>
-  <div class="who"><label for="user">Your GitHub username:</label><input id="user" placeholder="yourname" maxlength="39" autocomplete="off"></div>
-  <div class="steps">
-    <div class="tabs" role="tablist" aria-label="Steps"></div>
-    <div id="panels"></div>
-  </div>
+<section id="basics" class="reveal">
+ <h2>First, understand the three building blocks</h2>
+ <p class="lead">Think of a website like a house: HTML is the structure, CSS is the decoration, and JavaScript makes things happen.</p>
+ <div class="glossary">
+  <div class="term"><b>HTML = Structure</b><span>Creates headings, paragraphs, images, links, and buttons. It tells the browser what is on the page.</span></div>
+  <div class="term"><b>CSS = Appearance</b><span>Controls colors, fonts, spacing, layout, and how the page looks on different screen sizes.</span></div>
+  <div class="term"><b>JavaScript = Behavior</b><span>Makes pages respond to people, such as opening a menu, checking an answer, or changing content.</span></div>
+ </div>
+ <div class="tip"><strong>Try this:</strong> In the live editor at the top, change the text inside the heading, then change its color in the CSS. The preview updates as you type. That is the basic cycle of web development: edit, preview, improve.</div>
 </section>
 
-<section id="check">
-  <h2>Your launch checklist</h2>
-  <div class="check">
-    <b id="count">0 of 5 done</b>
-    <div class="meter"><div id="fill"></div></div>
-    <div id="list"></div>
-    <p id="done" aria-live="polite"></p>
-  </div>
+<section id="how" class="reveal">
+ <h2>Publish your first website</h2>
+ <p class="lead">Follow these steps in order. A repository is simply an online project folder, and <code>index.html</code> is the file browsers use as the main page.</p>
+ <div class="who"><label for="user">Your GitHub username:</label><input id="user" placeholder="yourname" maxlength="39" autocomplete="off"></div>
+ <div class="steps"><div class="tabs" role="tablist" aria-label="Website publishing steps"></div><div id="panels"></div></div>
 </section>
 
-<section id="faq">
-  <h2>Questions people ask</h2>
-  <details><summary>Do I need to know how to code?</summary><p>No. Start with the Intro in the editor above and change the words. You will pick up HTML and CSS by editing things and seeing what changes.</p></details>
-  <details><summary>Is GitHub Pages really free?</summary><p>Yes, for public repositories on a free account. Sites have size and traffic limits, but a school project or portfolio is far below them.</p></details>
-  <details><summary>My page shows 404. What now?</summary><p>Check that the file is named exactly <code>index.html</code> in lowercase, that it is in the main folder, and that Pages is turned on under Settings. Then wait a couple of minutes and refresh.</p></details>
-  <details><summary>How do I change my site later?</summary><p>Open <code>index.html</code> in your repository, click the pencil icon, edit, and commit. GitHub rebuilds the site automatically.</p></details>
-  <details><summary>Can I use my own domain name?</summary><p>Yes. Pages supports custom domains in the same Settings page, though you pay a domain seller for the name itself.</p></details>
-  <details><summary>Who is behind this website?</summary><p>Made by Mohamed Abdalrahman for AP Seminar 8th Pd. <u><a href="https://github.com/MohamedPro123" target="_blank" rel="noopener noreferrer">View my other projects here.</a></u></p></details>
+<section id="check" class="reveal">
+ <h2>Your launch checklist</h2>
+ <div class="check">
+  <b id="count">0 of 5 done</b><div class="meter"><div id="fill"></div></div>
+  <div id="list"></div><p id="done" aria-live="polite"></p>
+ </div>
+</section>
+
+<section id="challenge" class="reveal">
+ <h2>Mini coding challenge</h2>
+ <p class="lead">Check whether you can identify the job of each web language. This is a quick knowledge check, not a test you can fail.</p>
+ <div class="challenge">
+  <h3>Question 1 of 3</h3>
+  <p id="question" style="font-weight:700">Which language controls a website's colors, fonts, and spacing?</p>
+  <div id="answers">
+   <button class="small-btn" data-answer="HTML">HTML</button>
+   <button class="small-btn" data-answer="CSS">CSS</button>
+   <button class="small-btn" data-answer="JavaScript">JavaScript</button>
+  </div>
+  <p id="challengeResult" aria-live="polite"></p>
+  <button class="btn" id="nextQuestion" style="display:none">Next question</button>
+  <button class="small-btn" id="restartQuiz">Start over</button>
+ </div>
+</section>
+
+<section id="feedback" class="reveal">
+ <h2>Help me improve this website</h2>
+ <p class="lead">Have a classmate try the guide without help. Ask them where they got confused, what they found useful, and what they would change. Use the form to prepare feedback.</p>
+ <div class="feedback">
+  <div class="feedback-grid">
+   <div><label for="rating">How easy was the website to use?</label><select id="rating"><option value="">Choose a rating</option><option>Very easy</option><option>Mostly easy</option><option>Some parts were confusing</option><option>Very confusing</option></select></div>
+   <div><label for="tested">What did you try?</label><select id="tested"><option value="">Choose one</option><option>Live code editor</option><option>Beginner guide</option><option>Launch checklist</option><option>Coding challenge</option><option>Everything</option></select></div>
+  </div>
+  <label for="comment" style="margin-top:14px">What should be improved?</label>
+  <textarea id="comment" placeholder="For example: explain how to create a repository more clearly..."></textarea>
+  <div class="feedback-actions"><button class="btn" id="copyFeedback">Copy my feedback</button><button class="small-btn" id="clearFeedback">Clear form</button></div>
+  <p id="feedbackStatus" aria-live="polite"></p>
+  <p class="tip">This school-project version does not send responses to a server or collect personal information. The Copy button lets a tester copy their feedback and share it with you directly.</p>
+ </div>
+</section>
+
+<section id="faq" class="reveal">
+ <h2>Questions people ask</h2>
+ <details><summary>Do I need to know how to code?</summary><p>No. Start with the live editor and change the words. Then try changing a color or adding a paragraph. You will learn by experimenting and seeing what changes.</p></details>
+ <details><summary>What is the difference between a website and a web browser?</summary><p>A website is the page or collection of pages you visit. A browser, such as Chrome or Firefox, is the app that reads the website's files and displays them.</p></details>
+ <details><summary>Is GitHub Pages really free?</summary><p>Yes, GitHub Pages supports free hosting for public repositories on eligible plans. A custom domain name is optional and usually costs money.</p></details>
+ <details><summary>My page shows 404. What now?</summary><p>Check that the file is named exactly <code>index.html</code>, that it is in the main folder, and that Pages is enabled in repository Settings. It can take a few minutes to publish.</p></details>
+ <details><summary>How do I change my site later?</summary><p>Open <code>index.html</code> in your repository, choose the pencil/edit option, make changes, and commit them. GitHub Pages republishes the site after the changes are saved.</p></details>
+ <details><summary>Who made this website?</summary><p>Made by Mohamed Abdalrahman for AP Seminar 8th Pd. <a href="https://github.com/MohamedPro123" target="_blank" rel="noopener noreferrer">View my other projects here.</a></p></details>
 </section>
 </main>
-
-<footer><div class="wrap">View the source code of this website <u><a href="https://github.com/MohamedPro123/school-website/blob/main/index.html">here!<br></a></u>   </div></footer>
+<footer><div class="wrap">View the source code of this website <a href="https://github.com/MohamedPro123/school-website/blob/main/index.html" target="_blank" rel="noopener noreferrer">here</a>.</div></footer>
 
 <script>
 const $=s=>document.querySelector(s);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
-/* theme */
+/* Theme switch */
 const root=document.documentElement;
 const saved=store.get("theme");
 root.dataset.theme=saved||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
 $("#theme").onclick=()=>{const t=root.dataset.theme==="dark"?"light":"dark";root.dataset.theme=t;store.set("theme",t)};
 
-/* scroll progress */
+/* Reading progress */
 addEventListener("scroll",()=>{
-  const h=document.documentElement;
-  $("#bar").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+ const h=document.documentElement;
+ $("#bar").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
 },{passive:true});
 
-/* live editor */
+/* Live code editor: the preview is sandboxed from the main page */
 const presets=[
 `<style>
-  body{font-family:sans-serif;background:#fff7e0;padding:18px}
-  h1{color:#2f5bff;margin:0}
+ body{font-family:sans-serif;background:#fff7e0;padding:18px}
+ h1{color:#2f5bff;margin:0}
 </style>
 <h1>Hi, I'm _____!</h1>
 <p>This is my first website. I like _____.</p>
 <button onclick="alert('You clicked me!')">Click me</button>`,
 `<style>
-  body{font-family:Georgia,serif;margin:0}
-  header{background:#16a085;color:#fff;padding:16px 20px}
-  main{padding:14px 20px}
-  li{margin:4px 0}
+ body{font-family:Georgia,serif;margin:0}
+ header{background:#16a085;color:#fff;padding:16px 20px}
+ main{padding:14px 20px}
+ li{margin:4px 0}
 </style>
 <header><h1>Soccer Club</h1></header>
 <main><p>Join the Soccer Club.</p>
-<ul><li>Get coaching from pros</li><li>Cleats provided</li></ul></main>`,
+<ul><li>Meet new people</li><li>Practice together</li></ul></main>`,
 `<style>
-  body{background:#0d1526;color:#eaf0ff;font-family:monospace;padding:18px}
-  h1{color:#2F5BFF}
-  a{color:#7c9bff}
+ body{background:#0d1526;color:#eaf0ff;font-family:monospace;padding:18px}
+ h1{color:#7c9bff}
+ a{color:#7c9bff}
 </style>
 <h1>my.portfolio()</h1>
 <p>Projects loading...</p>
@@ -227,83 +298,133 @@ const code=$("#code"),out=$("#out");
 const render=()=>{out.srcdoc=code.value};
 code.value=presets[0];render();
 code.addEventListener("input",render);
-document.querySelectorAll(".presets button").forEach(b=>b.onclick=()=>{code.value=presets[b.dataset.p];render()});
+document.querySelectorAll(".presets button").forEach(b=>b.onclick=()=>{code.value=presets[Number(b.dataset.p)];render()});
 
-/* steps */
+/* Guided publishing steps */
 const steps=[
- {t:"Make a GitHub account",d:"Go to github.com and choose Sign up. Pick a username you are happy to show publicly, because it becomes part of your web address.",c:()=>"https://github.com"},
- {t:"Create a repository",d:"A repository is a folder that lives on GitHub. Click New, then use these settings:",l:["Name it exactly the text below","Set it to Public","Tick Add a README file","Click Create repository"],c:u=>u+".github.io"},
- {t:"Add your index.html",d:"In your repository click Add file, then Create new file. Name it index.html, paste your code, and click Commit changes. Here is a starter:",c:u=>`<!DOCTYPE html>
+ {t:"Create a GitHub account",d:"GitHub is a website where people store and collaborate on code. Go to GitHub and choose Sign up. Pick a username you are comfortable sharing publicly.",l:["Open github.com","Choose Sign up","Verify your email if asked"],c:()=>"https://github.com",tip:"A username becomes part of your website address, so keep it simple."},
+ {t:"Create a repository",d:"A repository (often called a repo) is an online folder for your website files. Create one with the settings below.",l:["Click New to create a repository","Name it exactly username.github.io, replacing username with your GitHub username","Set visibility to Public","Tick Add a README file, then create the repository"],c:u=>u+".github.io",tip:"The repository name matters: GitHub uses it to create your free website address."},
+ {t:"Create index.html",d:"HTML is the language that describes the content of a webpage. In your repository, choose Add file → Create new file. Name the file index.html, then paste this starter code and commit the change.",c:u=>`<!DOCTYPE html>
 <html>
-<head><title>${u}'s site</title></head>
+<head>
+  <title>${u}'s first website</title>
+</head>
 <body>
   <h1>Hello, I'm ${u}!</h1>
-  <p>My first GitHub Pages site.</p>
+  <p>This is my first website.</p>
 </body>
-</html>`},
- {t:"Turn on Pages",d:"If your site is not already published, open it in Settings:",l:["Click Settings, then Pages","Under Build and deployment pick Deploy from a branch","Choose main and /(root)","Click Save"],c:()=>"Settings > Pages > Deploy from a branch > main /(root)"},
- {t:"Visit your site",d:"Wait one or two minutes, then open your new address. Every time you commit a change, GitHub updates the site by itself.",c:u=>`https://${u}.github.io`}
+</html>`,tip:"The <h1> tag creates a main heading. The <p> tag creates a paragraph. Most HTML elements have an opening tag and a closing tag."},
+ {t:"Turn on GitHub Pages",d:"GitHub Pages takes your repository files and publishes them as a website. Open your repository's Settings and find Pages.",l:["Choose Settings, then Pages","Under Build and deployment, select Deploy from a branch","Choose the main branch and /(root) folder","Click Save"],c:()=>"Settings → Pages → Deploy from a branch → main /(root)",tip:"If the page is not live immediately, wait a few minutes and refresh. Publishing is not always instant."},
+ {t:"Visit and improve your site",d:"Open the address below after GitHub finishes publishing. You can edit index.html whenever you want; commit each change and GitHub will update the live site.",c:u=>`https://${u}.github.io`,tip:"Start small. Change your heading, add a paragraph about a hobby, then add a link or an image. Preview each change."}
 ];
 const tabs=document.querySelector(".tabs"),panels=$("#panels");
 let user="yourname",cur=0;
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function drawSteps(){
-  tabs.innerHTML="";panels.innerHTML="";
-  steps.forEach((s,i)=>{
-    const b=document.createElement("button");
-    b.className="tab";b.role="tab";b.setAttribute("aria-selected",i===cur);
-    b.innerHTML=`<em>${i+1}</em>${s.t}`;
-    b.onclick=()=>{cur=i;drawSteps()};
-    tabs.appendChild(b);
-  });
-  const s=steps[cur],text=s.c(user);
-  const p=document.createElement("div");p.className="panel";p.setAttribute("role","tabpanel");
-  p.innerHTML=`<h3>${s.t}</h3><p>${s.d}</p>`+(s.l?`<ol>${s.l.map(x=>`<li>${x}</li>`).join("")}</ol>`:"")+
-   `<div class="codebox">${esc(text)}<button class="copy">Copy</button></div>
-    <div class="nav2"><button ${cur?"":"disabled"} id="prev">Back</button><button ${cur<4?"":"disabled"} id="next">Next step</button></div>`;
-  panels.appendChild(p);
-  p.querySelector(".copy").onclick=e=>{
-    navigator.clipboard.writeText(text).then(()=>{e.target.textContent="Copied";setTimeout(()=>e.target.textContent="Copy",1500)},()=>{e.target.textContent="Press Ctrl+C"});
-  };
-  $("#prev").onclick=()=>{cur--;drawSteps()};
-  $("#next").onclick=()=>{cur++;drawSteps()};
+ tabs.innerHTML="";panels.innerHTML="";
+ steps.forEach((s,i)=>{
+  const b=document.createElement("button");b.className="tab";b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-selected",i===cur);
+  b.innerHTML=`<em>${i+1}</em>${s.t}`;b.onclick=()=>{cur=i;drawSteps()};tabs.appendChild(b);
+ });
+ const s=steps[cur],content=s.c(user);
+ const p=document.createElement("div");p.className="panel";p.setAttribute("role","tabpanel");
+ p.innerHTML=`<h3>${s.t}</h3><p>${s.d}</p>`+(s.l?`<ol>${s.l.map(x=>`<li>${x}</li>`).join("")}</ol>`:"")+
+  `<div class="codebox">${esc(content)}<button class="copy" type="button">Copy</button></div>
+   <div class="tip">${s.tip}</div>
+   <div class="nav2"><button type="button" ${cur===0?"disabled":""} id="prev">← Back</button><button type="button" ${cur===steps.length-1?"disabled":""} id="next">Next step →</button></div>`;
+ panels.appendChild(p);
+ p.querySelector(".copy").onclick=e=>{
+  const button=e.currentTarget;
+  const fallback=()=>{const range=document.createRange();range.selectNodeContents(p.querySelector(".codebox"));const selection=getSelection();selection.removeAllRanges();selection.addRange(range);button.textContent="Select and copy";};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(content).then(()=>{button.textContent="Copied!";setTimeout(()=>button.textContent="Copy",1400)}).catch(fallback)}else fallback();
+ };
+ $("#prev").onclick=()=>{cur--;drawSteps()};
+ $("#next").onclick=()=>{cur++;drawSteps()};
 }
 $("#user").addEventListener("input",e=>{
-  user=e.target.value.trim().replace(/[^a-zA-Z0-9-]/g,"")||"yourname";
-  $("#url").textContent=`https://${user}.github.io`;
-  drawSteps();
+ user=e.target.value.trim().replace(/[^a-zA-Z0-9-]/g,"")||"yourname";
+ $("#url").textContent=`https://${user}.github.io`;drawSteps();
 });
 drawSteps();
 
-/* checklist */
-const items=["Made a GitHub account","Created a repository named username.github.io","Added and committed index.html","Turned on GitHub Pages","Opened my live site and shared the link"];
-const done=JSON.parse(store.get("done")||"[]");
+/* Persistent launch checklist */
+const items=["Made a GitHub account","Created a public repository named username.github.io","Added and committed index.html","Turned on GitHub Pages","Opened my live site and shared the link"];
+let done=[];try{done=JSON.parse(store.get("done")||"[]")}catch(e){done=[]}
 const list=$("#list");
 items.forEach((t,i)=>{
-  const l=document.createElement("label");
-  l.innerHTML=`<input type="checkbox" ${done.includes(i)?"checked":""}><span>${t}</span>`;
-  l.firstChild.onchange=e=>{
-    const k=done.indexOf(i);
-    if(e.target.checked&&k<0)done.push(i);
-    if(!e.target.checked&&k>=0)done.splice(k,1);
-    store.set("done",JSON.stringify(done));update();
-  };
-  list.appendChild(l);
+ const l=document.createElement("label");l.innerHTML=`<input type="checkbox" ${done.includes(i)?"checked":""}><span>${t}</span>`;
+ l.querySelector("input").onchange=e=>{
+  const k=done.indexOf(i);if(e.target.checked&&k<0)done.push(i);if(!e.target.checked&&k>=0)done.splice(k,1);
+  store.set("done",JSON.stringify(done));update();
+ };
+ list.appendChild(l);
 });
 function update(){
-  $("#count").textContent=`${done.length} of ${items.length} done`;
-  $("#fill").style.width=(done.length/items.length*100)+"%";
-  $("#done").textContent=done.length===items.length?"Your site is live. Nice work!":"";
+ $("#count").textContent=`${done.length} of ${items.length} done`;
+ $("#fill").style.width=(done.length/items.length*100)+"%";
+ $("#done").textContent=done.length===items.length?"Your site is live. You completed every step!":"";
 }
 update();
 
-/* count-up stats */
-const io=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;io.unobserve(e.target);
-  const el=e.target,to=+el.dataset.to,pre=el.dataset.pre||"",suf=el.dataset.suf||"";
+/* Three-question interactive quiz */
+const questions=[
+ {q:"Which language controls a website's colors, fonts, and spacing?",a:["HTML","CSS","JavaScript"],correct:"CSS",why:"CSS styles the page: colors, layout, typography, and spacing."},
+ {q:"Which HTML element creates the largest/main heading?",a:["<h1>","<p>","<img>"],correct:"<h1>",why:"The <h1> element marks the main heading of a page."},
+ {q:"What does JavaScript commonly add to a webpage?",a:["Only images","Interactivity and behavior","The web address"],correct:"Interactivity and behavior",why:"JavaScript can respond to clicks, validate forms, update content, and much more."}
+];
+let questionIndex=0,answered=false;
+function showQuestion(){
+ const q=questions[questionIndex];$("#question").textContent=q.q;
+ $("#answers").innerHTML=q.a.map(a=>`<button class="small-btn" type="button" data-answer="${a.replace(/&/g,"&amp;").replace(/"/g,"&quot;")}">${a}</button>`).join("");
+ $("#challenge").querySelector("h3").textContent=`Question ${questionIndex+1} of ${questions.length}`;
+ $("#challengeResult").textContent="";$("#nextQuestion").style.display="none";answered=false;
+ $("#answers").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  if(answered)return;answered=true;
+  const correct=b.dataset.answer===q.correct;
+  $("#challengeResult").textContent=(correct?"Correct. ":"Not quite. ")+q.why;
+  $("#nextQuestion").style.display="inline-block";
+  $("#nextQuestion").textContent=questionIndex===questions.length-1?"See results":"Next question";
+ });
+}
+$("#nextQuestion").onclick=()=>{
+ if(questionIndex<questions.length-1){questionIndex++;showQuestion()}
+ else{$("#question").textContent="Challenge complete!";$("#answers").innerHTML="";$("#challengeResult").textContent="You finished all three questions. Restart to practice again.";$("#nextQuestion").style.display="none";$("#challenge").querySelector("h3").textContent="Completed"}
+};
+$("#restartQuiz").onclick=()=>{questionIndex=0;showQuestion()};
+showQuestion();
+
+/* Classmate feedback: copy locally; nothing is uploaded or transmitted */
+$("#copyFeedback").onclick=()=>{
+ const rating=$("#rating").value||"Not answered";
+ const tested=$("#tested").value||"Not answered";
+ const comment=$("#comment").value.trim()||"No written comment";
+ const report=`Website feedback\\nEase of use: ${rating}\\nWhat I tested: ${tested}\\nSuggested improvement: ${comment}`;
+ const status=$("#feedbackStatus");
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(report).then(()=>status.textContent="Feedback copied. Paste it into a message to share it.",()=>status.textContent="Clipboard access was blocked. Select and copy your feedback manually.");
+ }else{status.textContent=report}
+};
+$("#clearFeedback").onclick=()=>{$("#rating").value="";$("#tested").value="";$("#comment").value="";$("#feedbackStatus").textContent="Form cleared."};
+
+/* Reveal sections as they enter the screen; respect reduced-motion preferences */
+const reduceMotion=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(!reduceMotion&&"IntersectionObserver"in window){
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}
+ }),{threshold:.08});
+ document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+}else{document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"))}
+
+/* Animated number counters */
+if("IntersectionObserver"in window){
+ const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(!entry.isIntersecting)return;io.unobserve(entry.target);
+  const el=entry.target,to=Number(el.dataset.to),pre=el.dataset.pre||"",suf=el.dataset.suf||"";
+  if(reduceMotion){el.textContent=pre+to+suf;return}
   let n=0;const tick=()=>{n+=Math.max(1,to/20);if(n>=to)n=to;el.textContent=pre+Math.round(n)+suf;if(n<to)requestAnimationFrame(tick)};tick();
-}),{threshold:.6});
-document.querySelectorAll("[data-to]").forEach(el=>io.observe(el));
+ }),{threshold:.6});
+ document.querySelectorAll("[data-to]").forEach(el=>io.observe(el));
+}
 </script>
 </body>
 </html>
